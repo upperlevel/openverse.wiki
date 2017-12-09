@@ -67,7 +67,7 @@ A limitation of this design is that you cannot create nested arrays, but you can
 in hexadecimal bytes: 
 
 ```
-696400 02 0138                      # "id" + int_8 + 314
+696400 03 00000138                  # "id" + int_32 + 314
 6E616D6500 06 70616F6C6F00          # "name" + string + "paolo"
 61676500 00 11                      # "age" + int_8 + 17
 6974656D7300 0F 03                  # +"items" + array_section + 3
@@ -79,5 +79,4 @@ in hexadecimal bytes:
 02                                  # |+entries: 2
 7479706500 06 6469727400            # ||"type" + string + "dirt"
 616D6F756E7400 00 35                # ||"amount" + int_8 + 53
-
 ```
