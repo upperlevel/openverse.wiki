@@ -8,7 +8,7 @@ The easiest way to use this (for the user point of view) is to store data as lik
 <br>You can think of this as like a simplified version of an xml or yaml document, but stored in binary.
 
 ## Implementation
-There may be different version, for now there's only one
+There may be different versions, for now there's only one.
 
 ### OBF 1.0
 The beginning is a map of `'\0'` ended utf-8 strings mapped (followed by) a byte indicating the data type and a variable numbers of bytes that indicate the type
