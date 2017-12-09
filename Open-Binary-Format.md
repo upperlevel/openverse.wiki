@@ -21,6 +21,7 @@ Size:    |    7B    |  1B   |   1B    |
          +----------+-------+---------+
 ```
 <b>There are 16 types that can be used:
+
 0. int_8
 1. int_16
 2. int_32
