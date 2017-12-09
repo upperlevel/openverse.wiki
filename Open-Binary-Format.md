@@ -1,6 +1,6 @@
 ## Introduction
 OBF is a binary format that aims at storing data in a compact way that is also version-compatible.
-<br>That means that if in a version an item has 1 property called "type" and in the next version the property "amount" is added, the first version should be loaded correctly anyway.
+<br>That means that if in a version an item has one property called "type" and in the next version the property "amount" is added, the first version should be loaded correctly anyway.
 <br>Same thing with removal and such.
 
 ## Concept
