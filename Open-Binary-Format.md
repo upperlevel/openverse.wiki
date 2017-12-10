@@ -40,13 +40,14 @@ Size:    |    7B    |  1B   |   1B    |
 15. array_section # Array of string-keyed map
 
 A limitation of this design is that you cannot create nested arrays, but you can simulate them using sections
-<br>The section has an int_8 to indicate the number of elements contained
-<br>All the array types have an int_8 before their elements to indicate the amount of elements
+<br>The section has a [varint](https://developers.google.com/protocol-buffers/docs/encoding#varints) to indicate the number of elements contained.
+<br>All the array types have a [varint](https://developers.google.com/protocol-buffers/docs/encoding#varints) before their elements to indicate the how many elements it contains.
+<br>As every section in this version the root section must have a [varint](https://developers.google.com/protocol-buffers/docs/encoding#varints) indicating the number of entries before the rest of the data.
 
 ### Example
 
 ```
-{
+{ entries: 4
   "id": int_32(314),
   "name": string("paolo"),
   "age": int_8(17),
@@ -68,7 +69,7 @@ A limitation of this design is that you cannot create nested arrays, but you can
 in hexadecimal bytes: 
 
 ```
-696400 03 00000138                  # "id" + int_32 + 314
+696400 03 0000013A                  # "id" + int_32 + 314
 6E616D6500 06 70616F6C6F00          # "name" + string + "paolo"
 61676500 00 11                      # "age" + int_8 + 17
 6974656D7300 0F 03                  # +"items" + array_section + 3
